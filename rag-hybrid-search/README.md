@@ -238,7 +238,7 @@ The model name for generation (`gpt-4o-mini`) and the RRF constant (`60`) are se
 
 ## Troubleshooting
 
-- **`Collection not found. Run demo/02_ingest.py first.`** This message comes from `vectorstore/store.py`. The file it names is now `demo/ingest_structure_based.py` (or `demo/ingest_char.py`). Run one of the ingest scripts first.
+- **`Collection not found. Run demo/ingest_structure_based.py first.`** The vector store is empty. Run `demo/ingest_structure_based.py` (or `demo/ingest_char.py`) first.
 - **Changing `EMBED_MODEL`** requires deleting `chroma_data/` and ingesting again, because vectors from different models are not compatible.
 
 ---

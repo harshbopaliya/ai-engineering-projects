@@ -47,7 +47,7 @@ def compare_strategies(doc_path: str) -> ComparisonResult:
     """
     Load a Markdown document, run both chunking strategies on it,
     compute statistics for each, and return a ComparisonResult.
-    Called directly by demo/01_chunking_comparison.py.
+    Called directly by demo/chunking_comparison.py.
     """
     doc_title = os.path.basename(doc_path)
 

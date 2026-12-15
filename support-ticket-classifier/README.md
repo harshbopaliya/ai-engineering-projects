@@ -176,9 +176,7 @@ Set these in `.env`.
 pytest tests/test_classifier.py -v
 ```
 
-The file defines eight tests. `test_valid_classification_passes`, `test_invalid_confidence_score_fails` and `test_injection_safe_ticket` are each defined twice in the file, and pytest runs the later definition.
-
-The injection tests mock the guard, so they run without an API key. Some other tests call the full pipeline with `run_pipeline`, which makes real calls to OpenAI through the guard and the classifier unless they are mocked. Run those with a valid key.
+The file defines eight tests. They mock every LLM call (the injection guard and the classifier), including the two that run the full pipeline with `run_pipeline`, so the suite runs offline and needs no real API key. The pipeline tests patch `graph.check_injection` and `graph.classify_with_json_mode`, because the graph is compiled at import time and patching the node functions themselves would not reach it.
 
 Each module can also be run directly. The PII redaction, prompt versioning, cost calculator and response validation demos need no API key. The injection, structured output, non-determinism and fallback demos call OpenAI.
 

@@ -46,9 +46,9 @@ rag-doc-assistant/
 │   ├── nodes.py
 │   └── graph.py
 ├── demo/
-│   ├── 01_chunking_comparison.py
-│   ├── 02_ingest.py
-│   └── 03_query.py
+│   ├── chunking_comparison.py
+│   ├── ingest_structure_based.py
+│   └── user_query.py
 ├── chroma_data/           ← auto-created by ChromaDB, in .gitignore
 ├── .env.example
 ├── .gitignore
@@ -215,7 +215,7 @@ def compare_strategies(doc_path: str) -> ComparisonResult:
     """
     Load a Markdown document, run both chunking strategies on it,
     compute statistics for each, and return a ComparisonResult.
-    Called directly by demo/01_chunking_comparison.py.
+    Called directly by demo/chunking_comparison.py.
     """
 ```
 
@@ -279,7 +279,7 @@ def load_collection(chroma_path: str, collection_name: str) -> chromadb.Collecti
     """
     Load an existing ChromaDB collection from disk.
     Raise a clear RuntimeError if the collection does not exist yet:
-    'Collection not found. Run demo/02_ingest.py first.'
+    'Collection not found. Run demo/ingest_structure_based.py first.'
     """
 ```
 
@@ -482,7 +482,7 @@ def run_query(query: str) -> Answer:
 
 ---
 
-### `demo/01_chunking_comparison.py`
+### `demo/chunking_comparison.py`
 
 This file contains zero logic. It imports and calls one function, then prints the results.
 
@@ -525,7 +525,7 @@ Implement `print_comparison` fully. The `pass` is a placeholder showing intent.
 
 ---
 
-### `demo/02_ingest.py`
+### `demo/ingest_structure_based.py`
 
 This file contains zero logic. It orchestrates the ingestion pipeline by calling module functions in sequence.
 
@@ -559,7 +559,7 @@ Implement `main` fully.
 
 ---
 
-### `demo/03_query.py`
+### `demo/user_query.py`
 
 This file accepts a CLI argument and runs the full LangGraph pipeline.
 
@@ -570,9 +570,9 @@ Run a question through the full RAG pipeline:
 retrieve → build prompt → generate answer with citations.
 
 Usage:
-    python demo/03_query.py "How does FastMCP register a tool?"
-    python demo/03_query.py "What is the difference between Stdio and Streamable HTTP?"
-    python demo/03_query.py "What is the rate limit on the quantum API?"
+    python demo/user_query.py "How does FastMCP register a tool?"
+    python demo/user_query.py "What is the difference between Stdio and Streamable HTTP?"
+    python demo/user_query.py "What is the rate limit on the quantum API?"
 """
 import sys
 from pipeline.graph import run_query
@@ -633,7 +633,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Add a `main_with_query(query: str)` function to `demo/03_query.py` that accepts the query as a parameter instead of reading from `sys.argv`. The existing `main()` in `03_query.py` calls `main_with_query(sys.argv[1])`.
+Add a `main_with_query(query: str)` function to `demo/user_query.py` that accepts the query as a parameter instead of reading from `sys.argv`. The existing `main()` in `user_query.py` calls `main_with_query(sys.argv[1])`.
 
 ---
 
@@ -686,7 +686,7 @@ Write a README with these sections:
 
 ## What the Chunking Comparison Output Must Show
 
-When `demo/01_chunking_comparison.py` runs, the terminal output must make the problem viscerally clear. Here is the required output structure:
+When `demo/chunking_comparison.py` runs, the terminal output must make the problem viscerally clear. Here is the required output structure:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -730,17 +730,17 @@ The actual numbers for broken code blocks and broken tables come from the real `
 
 ## Non-Hallucination Test
 
-The `demo/03_query.py` must work correctly for both these queries:
+The `demo/user_query.py` must work correctly for both these queries:
 
 **Query that IS in the docs:**
 ```
-python demo/03_query.py "How does FastMCP register a tool with the MCP server?"
+python demo/user_query.py "How does FastMCP register a tool with the MCP server?"
 ```
 Expected: A specific cited answer referencing Section 7 of MCP_Documentation.md.
 
 **Query that is NOT in the docs:**
 ```
-python demo/03_query.py "What is the rate limit on the Stripe API?"
+python demo/user_query.py "What is the rate limit on the Stripe API?"
 ```
 Expected output must contain:
 ```
@@ -756,12 +756,12 @@ Before declaring the project complete, trace every function:
 
 ```
 character_splitter.py  → split_by_characters()    called in: comparison.py
-semantic_splitter.py   → split_by_headers()       called in: comparison.py, demo/02_ingest.py
-comparison.py          → compare_strategies()     called in: demo/01_chunking_comparison.py
-embedder.py            → load_embedding_model()   called in: demo/02_ingest.py, pipeline/nodes.py
-embedder.py            → embed_chunks()           called in: demo/02_ingest.py
-store.py               → get_or_create_collection() called in: demo/02_ingest.py
-store.py               → upsert_chunks()          called in: demo/02_ingest.py
+semantic_splitter.py   → split_by_headers()       called in: comparison.py, demo/ingest_structure_based.py
+comparison.py          → compare_strategies()     called in: demo/chunking_comparison.py
+embedder.py            → load_embedding_model()   called in: demo/ingest_structure_based.py, pipeline/nodes.py
+embedder.py            → embed_chunks()           called in: demo/ingest_structure_based.py
+store.py               → get_or_create_collection() called in: demo/ingest_structure_based.py
+store.py               → upsert_chunks()          called in: demo/ingest_structure_based.py
 store.py               → load_collection()        called in: pipeline/nodes.py
 semantic_search.py     → search()                 called in: pipeline/nodes.py (optional path)
 hybrid_search.py       → search()                 called in: pipeline/nodes.py (primary path)
@@ -772,7 +772,7 @@ pipeline/nodes.py      → retrieve_node()          registered in: graph.py
 pipeline/nodes.py      → build_prompt_node()      registered in: graph.py
 pipeline/nodes.py      → generate_node()          registered in: graph.py
 pipeline/graph.py      → build_rag_graph()        called in: run_query()
-pipeline/graph.py      → run_query()              called in: demo/03_query.py, main.py
+pipeline/graph.py      → run_query()              called in: demo/user_query.py, main.py
 demo/01               → main()                    called in: main.py
 demo/02               → main()                    called in: main.py
 demo/03               → main()                    entry point via __main__
@@ -791,4 +791,4 @@ After generating all code files, create the two document files in `docs/`:
 - `docs/MCP_Documentation.md` — copy the exact content of the MCP Healthcare Patient Records document
 - `docs/DOCUMENTATION.md` — copy the exact content of the AI Agents Traditional vs MCP document
 
-The content of these files is what gets chunked, embedded, and queried. Without them, `demo/02_ingest.py` will find no documents.
+The content of these files is what gets chunked, embedded, and queried. Without them, `demo/ingest_structure_based.py` will find no documents.

@@ -310,7 +310,7 @@ agentic-aws-resource-management/
 │   │   └── processor.py      # Bridge between API layer and agent
 │   └── tools/
 │       └── tools.json        # Tool definitions exposed to Claude
-├── Agent.md                  # Quick-reference notes on the code (some details there are out of date)
+├── Agent.md                  # Quick-reference notes on the code
 ├── documentation.md          # Step-by-step explanation of the whole project
 ├── requirements.txt          # Python dependencies
 ├── .env.example              # Environment variable template

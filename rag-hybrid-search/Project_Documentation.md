@@ -272,8 +272,8 @@ Read each file as raw text
       ▼
 Split into chunks
   ┌─────────────────────────────────────────────────────────┐
-  │ character_splitter.py  →  fixed 500-char sliding window  │  (demo/02_ingest_char.py)
-  │ semantic_splitter.py   →  split at ## headers            │  (demo/02_ingest.py)
+  │ character_splitter.py  →  fixed 500-char sliding window  │  (demo/ingest_char.py)
+  │ semantic_splitter.py   →  split at ## headers            │  (demo/ingest_structure_based.py)
   │                            + H3 split if > 400 words     │
   └─────────────────────────────────────────────────────────┘
       │
@@ -644,7 +644,7 @@ def _route_after_retrieve(state: RAGState) -> str:
 Change `EMBED_MODEL` in `config/settings.py`. Delete `chroma_data/` and re-run ingestion — embeddings from different models are not compatible.
 
 **Add more documents:**
-Drop `.md` files into `docs/` and re-run `demo/02_ingest.py`. The ingestion script discovers all `.md` files automatically.
+Drop `.md` files into `docs/` and re-run `demo/ingest_structure_based.py`. The ingestion script discovers all `.md` files automatically.
 
 **Add a PDF loader:**
 Before chunking, convert PDF to Markdown using `pymupdf4llm` or `pdfplumber`. The rest of the pipeline is unchanged.

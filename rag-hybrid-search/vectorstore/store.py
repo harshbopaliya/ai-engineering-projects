@@ -57,4 +57,4 @@ def load_collection(chroma_path: str, collection_name: str) -> chromadb.Collecti
         client = chromadb.PersistentClient(path=chroma_path)
         return client.get_collection(name=collection_name)
     except Exception:
-        raise RuntimeError("Collection not found. Run demo/02_ingest.py first.")
+        raise RuntimeError("Collection not found. Run demo/ingest_structure_based.py first.")

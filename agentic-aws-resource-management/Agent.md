@@ -6,7 +6,7 @@ Quick reference for understanding the application before making changes.
 
 ## What This Is
 
-A conversational AI agent that manages AWS infrastructure through natural language. Users type requests like "list my S3 buckets" or "check Lambda errors", and Claude (claude-sonnet-4-6) interprets the intent, calls the appropriate AWS APIs, and returns human-readable responses.
+A conversational AI agent that manages AWS infrastructure through natural language. Users type requests like "list my S3 buckets" or "check Lambda errors", and Claude (claude-haiku-4-5) interprets the intent, calls the appropriate AWS APIs, and returns human-readable responses.
 
 **Stack:** Streamlit frontend → FastAPI backend → Claude AI agent → AWS Cloud Control API / CloudWatch
 
@@ -90,11 +90,11 @@ AWS identity is validated at startup via `sts.get_caller_identity()`.
 ## Running Locally
 
 ```bash
-# Backend
-uvicorn main:app --reload --port 8000
+# Backend (from the project root)
+python -m uvicorn backend.api.main:app --reload --port 8000
 
 # Frontend (separate terminal)
-streamlit run chat.py --server.port 8501
+streamlit run frontend/chat.py --server.port 8501
 ```
 
 ---
@@ -105,7 +105,6 @@ streamlit run chat.py --server.port 8501
 - **Full history on every request:** Entire conversation history is sent to Claude each call — enables multi-turn context but grows in size over long sessions.
 - **Cloud Control API as the universal layer:** Handles most AWS services (S3, EC2, RDS, Lambda, etc.) via a single boto3 client rather than per-service clients.
 - **Async tokens:** Cloud Control API is async for write operations; `_execute_aws_operation` returns the request token when the operation is still in progress.
-- **MCP dependency installed but unused:** `mcp>=1.0.0` is in requirements.txt; the project name suggests MCP integration is a planned direction.
 
 ---
 
@@ -131,5 +130,4 @@ streamlit run chat.py --server.port 8501
 - CORS is wide-open (`*`) — needs restriction for production
 - Credentials use static keys (no IAM role / SSO support yet)
 - No streaming responses — full response arrives at once
-- `mcp` package installed but not yet wired up
 - Roadmap: ECS/DynamoDB support, cost management, multi-account, real-time monitoring dashboard

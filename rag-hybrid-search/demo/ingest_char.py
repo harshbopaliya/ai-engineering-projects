@@ -3,10 +3,10 @@ Ingest documents using CHARACTER splitting.
 
 Chunks are cut at fixed character intervals (no respect for sections,
 code blocks, or tables). Use this to demonstrate poor RAG quality,
-then delete chroma_data/ and run 02_ingest.py (semantic) to compare.
+then delete chroma_data/ and run demo/ingest_structure_based.py (semantic) to compare.
 
 Usage:
-    python demo/02_ingest_char.py
+    python demo/ingest_char.py
 """
 import os
 import sys
